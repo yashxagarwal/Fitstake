@@ -1,0 +1,7 @@
+{
+  "name": "FitStake",
+  "description": "A gym consistency app that uses financial stakes and interest yields to keep you motivated.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
