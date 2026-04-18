@@ -45,13 +45,10 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onNext }) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.4, duration: 0.6 }}
-        className="absolute bottom-10 flex flex-col items-center gap-3"
+        className="absolute bottom-10 flex flex-col items-center gap-2"
       >
         <p className="text-xs text-zinc-500 font-bold uppercase tracking-widest">In collaboration with</p>
-        <div className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-2xl border border-white/10">
-          <img src="/assets/stablemoney.png" alt="Stable Money" className="h-5 w-auto" />
-          <span className="text-sm font-bold text-white tracking-tight">Stable Money</span>
-        </div>
+        <span className="text-sm font-bold text-white tracking-tight">Stable Money</span>
       </motion.div>
     </div>
   );

@@ -50,7 +50,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ state, onCheckIn, onMissDa
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 pb-24 text-white">
+    <div className="min-h-screen bg-zinc-950 pb-96 text-white">
       <motion.div 
         variants={containerVariants}
         initial="hidden"
