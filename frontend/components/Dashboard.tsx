@@ -59,8 +59,6 @@ export const Dashboard: React.FC<DashboardProps> = ({ state, onCheckIn, onMissDa
       >
         {/* Header / Balance */}
         <motion.div variants={itemVariants} className="text-center space-y-4 relative">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-green-500/10 blur-[60px] rounded-full pointer-events-none" />
-          
           <p className="text-sm font-bold text-zinc-500 uppercase tracking-widest relative z-10">Current Value</p>
           <h1 className="text-7xl font-extrabold tracking-tighter relative z-10">
             <AnimatedNumber value={state.balance} />
@@ -135,55 +133,87 @@ export const Dashboard: React.FC<DashboardProps> = ({ state, onCheckIn, onMissDa
                 {todayStatus === 'pending' ? (
                   <motion.div
                     key="pending"
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.2 }}
-                    className="bg-zinc-900 border border-zinc-800 rounded-[2rem] p-6 space-y-6 shadow-xl relative overflow-hidden"
+                    initial={{ opacity: 0, y: 100 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 100 }}
+                    transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                    className="fixed bottom-6 left-6 right-6 max-w-md mx-auto z-50"
                   >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 blur-3xl rounded-full pointer-events-none" />
-                    
-                    <div className="space-y-2 relative z-10">
-                      <div className="flex items-center gap-2 text-zinc-400 mb-1">
-                        <Target className="w-4 h-4" />
-                        <p className="text-xs font-bold uppercase tracking-widest">Today's Mission</p>
+                    <div className="bg-zinc-900 border border-zinc-800 rounded-[2.5rem] p-6 space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative overflow-hidden">
+                      <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 blur-3xl rounded-full pointer-events-none" />
+                      
+                      <div className="space-y-2 relative z-10">
+                        <div className="flex items-center gap-2 text-zinc-400 mb-1">
+                          <Target className="w-4 h-4" />
+                          <p className="text-xs font-bold uppercase tracking-widest">Today's Mission</p>
+                        </div>
+                        <p className="text-xl font-bold text-white leading-tight">{currentTask}</p>
                       </div>
-                      <p className="text-xl font-bold text-white leading-tight">{currentTask}</p>
-                    </div>
 
-                    <Button 
-                      size="lg" 
-                      className="w-full h-16 text-lg relative z-10"
-                      onClick={triggerCamera}
-                      isLoading={isCheckingIn}
-                    >
-                      <Camera className="w-6 h-6 mr-2" />
-                      Open Camera
-                    </Button>
+                      <Button 
+                        size="lg" 
+                        className="w-full h-16 text-lg relative z-10 rounded-3xl"
+                        onClick={triggerCamera}
+                        isLoading={isCheckingIn}
+                      >
+                        <Camera className="w-6 h-6 mr-2" />
+                        Open Camera
+                      </Button>
+                    </div>
                   </motion.div>
                 ) : (
                   <motion.div
                     key="done"
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ 
+                      opacity: 1, 
+                      scale: 1,
+                      boxShadow: todayStatus === 'success' ? [
+                        "0 0 0px rgba(74, 222, 128, 0)",
+                        "0 0 40px rgba(74, 222, 128, 0.2)",
+                        "0 0 0px rgba(74, 222, 128, 0)"
+                      ] : "none"
+                    }}
+                    transition={{ 
+                      duration: 0.5,
+                      boxShadow: { repeat: Infinity, duration: 2 }
+                    }}
                     className={cn(
-                      "rounded-[2rem] p-6 flex flex-col items-center justify-center gap-3 text-center font-medium border",
+                      "rounded-[2rem] p-8 flex flex-col items-center justify-center gap-4 text-center font-medium border relative overflow-hidden",
                       todayStatus === 'success' 
                         ? "bg-green-500/10 border-green-500/20 text-green-400" 
                         : "bg-red-500/10 border-red-500/20 text-red-400"
                     )}
                   >
+                    {todayStatus === 'success' && (
+                      <motion.div 
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{ scale: 1.5, opacity: 0.15 }}
+                        className="absolute inset-0 bg-green-400 blur-3xl rounded-full"
+                      />
+                    )}
+                    
                     {todayStatus === 'success' ? (
                       <>
-                        <CheckCircle2 className="w-10 h-10 mb-1" />
-                        <span className="text-lg font-bold">Mission accomplished.</span>
-                        <span className="text-sm opacity-80">Interest earned for today!</span>
+                        <motion.div
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ type: "spring", damping: 12 }}
+                        >
+                          <CheckCircle2 className="w-12 h-12 mb-1" />
+                        </motion.div>
+                        <div className="space-y-1">
+                          <span className="text-xl font-bold block">Mission accomplished.</span>
+                          <span className="text-sm opacity-80">Interest earned for today!</span>
+                        </div>
                       </>
                     ) : (
                       <>
-                        <XCircle className="w-10 h-10 mb-1" />
-                        <span className="text-lg font-bold">Mission failed.</span>
-                        <span className="text-sm opacity-80">5% deducted from your stake.</span>
+                        <XCircle className="w-12 h-12 mb-1" />
+                        <div className="space-y-1">
+                          <span className="text-xl font-bold block">Mission failed.</span>
+                          <span className="text-sm opacity-80">5% deducted from your stake.</span>
+                        </div>
                       </>
                     )}
                   </motion.div>
