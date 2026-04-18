@@ -49,8 +49,8 @@ export default function App() {
       newHistory[prev.currentDay] = 'success';
       
       // Calculate daily return + interest
-      // Interest: 18% p.a. on the daily amount
-      const dailyInterest = prev.pledgeAmount * 0.18 * (1 / 365);
+      // Interest: 22% p.a. on the daily amount
+      const dailyInterest = prev.pledgeAmount * 0.22 * (1 / 365);
       
       return {
         ...prev,

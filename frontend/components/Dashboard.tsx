@@ -65,7 +65,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ state, onCheckIn, onMissDa
           </h1>
           <div className="flex items-center justify-center gap-1.5 text-sm font-bold text-green-400 bg-green-400/10 border border-green-400/20 w-fit mx-auto px-4 py-1.5 rounded-full relative z-10">
             <TrendingUp className="w-4 h-4" />
-            <span>+18% p.a. active</span>
+            <span>+22% p.a. active</span>
           </div>
         </motion.div>
 

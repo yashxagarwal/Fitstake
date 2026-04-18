@@ -25,11 +25,11 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onNext }) => {
         </div>
 
         <div className="space-y-4">
-          <h1 className="text-5xl font-extrabold tracking-tighter text-white leading-tight">
-            Get fit, while<br />making money.
+          <h1 className="text-5xl font-extrabold tracking-tighter text-white leading-[1.1]">
+            Progressive overload<br />for you & your finances.
           </h1>
           <p className="text-lg text-zinc-400 leading-relaxed font-medium">
-            Progressive overload for your body & your money. Stake your commitment, build the habit, and earn interest.
+            Stake your commitment, build the habit, and earn interest.
           </p>
         </div>
 
@@ -45,10 +45,13 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onNext }) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.4, duration: 0.6 }}
-        className="absolute bottom-8 flex items-center gap-2 text-sm text-zinc-500 font-medium"
+        className="absolute bottom-10 flex flex-col items-center gap-3"
       >
-        <TrendingUp className="w-4 h-4 text-green-500" />
-        In collaboration with Stable Money
+        <p className="text-xs text-zinc-500 font-bold uppercase tracking-widest">In collaboration with</p>
+        <div className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-2xl border border-white/10">
+          <img src="/assets/stablemoney.png" alt="Stable Money" className="h-5 w-auto" />
+          <span className="text-sm font-bold text-white tracking-tight">Stable Money</span>
+        </div>
       </motion.div>
     </div>
   );

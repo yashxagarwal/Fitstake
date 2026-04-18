@@ -14,8 +14,8 @@ export const GoalSetting: React.FC<GoalSettingProps> = ({ onComplete }) => {
   
   // ₹100 per day base calculation
   const amount = days * 100;
-  // 18% interest calculation for the period
-  const projectedReturn = amount + (amount * 0.18 * (days / 365));
+  // 22% interest calculation for the period
+  const projectedReturn = amount + (amount * 0.22 * (days / 365));
 
   const handlePay = () => {
     setIsPaying(true);
@@ -75,7 +75,7 @@ export const GoalSetting: React.FC<GoalSettingProps> = ({ onComplete }) => {
             <div className="flex justify-between items-center p-5 bg-zinc-950 rounded-2xl border border-zinc-800/50">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-green-400" />
-                <span className="text-sm font-bold text-zinc-300">Projected Return (18% p.a.)</span>
+                <span className="text-sm font-bold text-zinc-300">Projected Return (22% p.a.)</span>
               </div>
               <span className="text-xl font-extrabold text-green-400">{formatCurrency(projectedReturn)}</span>
             </div>
